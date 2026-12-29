@@ -1,0 +1,9 @@
+*.zip
+*.csv
+*.wav
+*.m4a
+*.dat
+*.apn
+.env
+__pycache__/
+.DS_Store
