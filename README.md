@@ -1,12 +1,43 @@
-# Sleep log and apnea research
+# Sleep-disordered breathing research
 
-## Apple Watch only · manual entry
+A personalized, longitudinal sleep-disordered breathing research platform for exploring how one person’s sleep and breathing change over time. Start with nightly Apple Health readings from an Apple Watch Ultra 2. No external oximeter, cloud account or dataset download is needed for the personal log.
 
-Run `python3 sleep_log.py 2026-01-01` with your wake date. Copy available values from Apple Health. For 7 hours 30 minutes, enter 7.5. Press Enter to skip missing readings. The external oximeter field stays blank for future use. No oxygen value is estimated.
+**Research question** — Do changes in breathing disturbances persist across nights, and do they coincide with shifts in sleep duration, heart rate or respiratory rate?
 
-The log saves one row per wake date to `~/.sleep-apnea/nights.csv` outside the repository. Keep this file private. The log works offline without Kaggle, an oximeter, or an Apple Health export. It does not calculate an apnea score.
+## Start a personal study
+
+Use Python 3.11 or newer from the repository root. No extra packages are required.
+
+```sh
+# Replace the example with the date you woke up
+python3 sleep_log.py 2026-01-31
+python3 trends.py --end 2026-01-31
+```
+
+Copy readings manually from Apple Health. Enter 7.5 for 7 hours 30 minutes. Press Enter for unavailable measurements. Repeat once per wake date. Run `python3 trends.py` for the 30 calendar days ending today.
+
+## Read the report
+
+Each row shows 30 nights from oldest to newest, valid-night count, median and change in the original units. Each chart scales independently. Compare heights within a row only. A dot marks a missing value. A recorded zero counts as data.
+
+**Change** compares the median of the latest seven nights with the preceding 23. It appears only with at least four and twelve readings respectively. These coverage rules are exploratory display choices. They have no clinical significance.
+
+Apple’s [Breathing Disturbances](https://support.apple.com/en-us/120031) and multi-night notifications are distinct from a clinical apnea–hypopnea index. An absent notification cannot establish an apnea-free night. This report does not identify events, diagnose apnea or estimate risk.
+
+## Privacy and study boundaries
+
+The personal log stays in `~/.sleep-apnea/nights.csv` outside this repository. Keep it and any screenshots private. The external oxygen field remains blank. The watch workflow never substitutes oxygen from another person or a public dataset.
+
+## Research roadmap
+
+1. Automate Apple Health import and verify nightly summaries against manual entries.
+2. Test whether synchronized overnight audio improves on watch measurements alone. Obtain consent from everyone recorded.
+3. Evaluate optional oxygen traces when available. Compare models against same-night clinical studies, keeping each participant in only one data split. Report missed cases, false alarms and missing coverage.
+
+These are planned studies. The current tools provide descriptive trends and a separate oxygen experiment.
 
 ## Separate oxygen research baseline
+
 
 A research baseline compares minute-by-minute oxygen variability with expert apnea labels. It cannot diagnose sleep apnea, estimate individual risk, or derive oxygen levels from audio.
 
